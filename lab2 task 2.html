@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic DOM & BOM Interaction</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      transition: background-color 0.5s;
+    }
+    button {
+      margin: 5px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="heading">Welcome!</h1>
+  <p id="paragraph">This is a dynamic webpage.</p>
+  <p id="dateTime"></p>
+  <p id="browserInfo"></p>
+
+  <h2>DOM Manipulation</h2>
+  <button onclick="changeText()">Change Text Content</button>
+  <button onclick="changeBackground()">Change Background Color</button>
+  <button onclick="showDateTime()">Show Current Date & Time</button>
+
+  <h2>BOM Features</h2>
+  <button onclick="openNewWindow()">Open a New Window</button>
+  <button onclick="closeNewWindow()">Close the Opened Window</button>
+  <button onclick="showBrowserDetails()">Show Browser Information</button>
+  <button onclick="navigateBack()">Navigate Back</button>
+  <button onclick="navigateForward()">Navigate Forward</button>
+
+  <script>
+    let textClickCount = 0;
+    let bgClickCount = 0;
+    let dateClickCount = 0;
+
+    const heading = document.getElementById('heading');
+    const paragraph = document.getElementById('paragraph');
+    const dateTime = document.getElementById('dateTime');
+
+    const textVariants = [
+      { h: "Hello World!", p: "This is the first variation." },
+      { h: "Dynamic Update", p: "Second version of the paragraph." },
+      { h: "JavaScript Rocks!", p: "Third variation is here." },
+      { h: "Keep Clicking!", p: "Fourth version loaded." },
+      { h: "Final Change", p: "Fifth and final text update." }
+    ];
+    function changeText() {
+      const variant = textVariants[textClickCount % textVariants.length];
+      heading.textContent = variant.h;
+      paragraph.textContent = variant.p;
+      textClickCount++;
+    }
+    const bgColors = ["#f0f8ff", "#ffe4e1", "#e6e6fa", "#fafad2", "#d3ffce"];
+    function changeBackground() {
+      document.body.style.backgroundColor = bgColors[bgClickCount % bgColors.length];
+      bgClickCount++;
+    }
+    function showDateTime() {
+      const now = new Date();
+      const formats = [
+        now.toLocaleString(),
+        now.toDateString(),
+        now.toTimeString(),
+        now.toISOString(),
+        now.toUTCString()
+      ];
+      dateTime.textContent = "Current Date & Time: " + formats[dateClickCount % formats.length];
+      dateClickCount++;
+    }
+    let windowRef;
+    let windowClickCount = 0;
+    const urls = [
+      "https://www.google.com",
+      "https://www.bing.com",
+      "https://www.wikipedia.org",
+      "https://www.github.com",
+      "https://www.microsoft.com"
+    ];
+
+    function openNewWindow() {
+      const url = urls[windowClickCount % urls.length];
+      windowRef = window.open(url, "_blank");
+      windowClickCount++;
+    }
+
+    function closeNewWindow() {
+      if (windowRef && !windowRef.closed) {
+        windowRef.close();
+      } else {
+        alert("No window is open or it's already closed.");
+      }
+    }
+
+    let browserClickCount = 0;
+
+    function showBrowserDetails() {
+      const details = [
+        `Screen Width: ${screen.width}px`,
+        `Screen Height: ${screen.height}px`,
+        `User Agent: ${navigator.userAgent}`,
+        `Platform: ${navigator.platform}`,
+        `Language: ${navigator.language}`
+      ];
+      document.getElementById('browserInfo').textContent = details[browserClickCount % details.length];
+      browserClickCount++;
+    }
+
+    let backClickCount = 0;
+    let forwardClickCount = 0;
+    function navigateBack() {
+      if (backClickCount < 5) {
+        history.back();
+        backClickCount++;
+      } else {
+        alert("You've reached the back limit.");
+      }
+    }
+    function navigateForward() {
+      if (forwardClickCount < 5) {
+        history.forward();
+        forwardClickCount++;
+      } else {
+        alert("You've reached the forward limit.");
+      }
+    }
+  </script>
+
+</body>
+</html>
